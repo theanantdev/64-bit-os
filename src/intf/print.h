@@ -2,7 +2,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
-enum{
+enum
+{
     PRINT_COLOR_BLACK = 0,
     PRINT_COLOR_BLUE = 1,
     PRINT_COLOR_GREEN = 2,
@@ -23,5 +24,9 @@ enum{
 
 void print_clear();
 void print_char(char character);
-void print_string(char* string);
+void print_string(char *string);
+void print_newline();
 void print_set_color(uint8_t foreground, uint8_t background);
+void print_uint64_dec(uint64_t value);
+void print_uint64_hex(uint64_t value);
+void print_uint64_bin(uint64_t value);
