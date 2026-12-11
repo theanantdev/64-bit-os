@@ -25,7 +25,12 @@ idt_load:
         push r13
         push r14
         push r15
+        ; 15 pushes leave RSP 8 mod 16 after the interrupt frame. Align
+        ; before calling C, then restore the interrupted stack exactly.
+        mov rbx, rsp
+        and rsp, -16
         call %1
+        mov rsp, rbx
         ; restore general-purpose registers
         pop r15
         pop r14

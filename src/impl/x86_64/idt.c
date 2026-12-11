@@ -70,7 +70,7 @@ void idt_init()
     pic_remap();
 
     idt_ptr.limit = (sizeof(struct IdtEntry) * 256) - 1;
-    idt_ptr.base = (uint64_t)&idt;
+    idt_ptr.base = (uint64_t)idt;
 
     idt_set_entry(IDT_IRQ1_KEYBOARD, (uint64_t)idt_handler_keyboard_wrapped, GDT_SELECTOR_CS_KERNEL, IDT_ENTRY_TYPE_INTERRUPT);
 

@@ -30,6 +30,8 @@ void print_clear()
     {
         clear_row(i);
     }
+    col = 0;
+    row = 0;
 }
 
 void print_newline()
@@ -50,6 +52,7 @@ void print_newline()
         }
     }
     clear_row(NUM_ROWS - 1);
+    row = NUM_ROWS - 1;
 }
 
 void print_char(char character)
@@ -68,6 +71,19 @@ void print_char(char character)
         color : color,
     };
     col++;
+}
+
+void print_backspace()
+{
+    if (col == 0)
+    {
+        if (row == 0)
+            return;
+        row--;
+        col = NUM_COLS;
+    }
+    col--;
+    buffer[row * NUM_COLS + col] = (struct Char){' ', color};
 }
 
 void print_string(char *str)

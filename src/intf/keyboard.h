@@ -10,8 +10,9 @@ enum
 struct KeyboardEvent
 {
     uint8_t type; // 0 for make, 1 for break
-    uint8_t scancode;
+    uint16_t scancode;
 };
 
 void keyboard_init();
 void keyboard_set_handler(void (*handler)(struct KeyboardEvent));
+char keyboard_event_to_ascii(struct KeyboardEvent event);
