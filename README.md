@@ -1,12 +1,12 @@
 <!-- @format -->
 
-# Building a Small 64-bit Operating System from Scratch
+# A Small 64-bit Operating System from Scratch
 
 I am building a small educational operating system for x86_64. The goal is to understand how a computer starts running a kernel, how the kernel talks to hardware, and how a simple interactive text console can be built without relying on another operating system.
 
 This article explains the project from its boot files through its keyboard input path. The project is an early kernel: it can boot through GRUB, initialize a basic 64-bit execution environment, print to VGA text memory, read the real-time clock, and receive basic PS/2 keyboard input. It is not yet a general-purpose operating system. In particular, it does not have a process model, a filesystem, a command shell, a full-screen editor, or a graphical user interface.
 
-**Source code:** [add the repository URL]
+**Source code:** [64-bit-os](https://github.com/theanantdev/64-bit-os)
 
 ## 1. Project layout
 
